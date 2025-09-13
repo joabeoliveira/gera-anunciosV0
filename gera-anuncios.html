@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gerador Profissional de Anúncios para Afiliados</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #3b82f6;
+            --secondary-color: #6366f1;
+            --success-color: #10b981;
+            --warning-color: #f59e0b;
+            --danger-color: #ef4444;
+            --light-bg: #f8fafc;
+            --dark-bg: #1e293b;
+            --border-color: #e2e8f0;
+        }
+        
+        body {
+            background-color: var(--light-bg);
+            color: #334155;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+        
+        .card {
+            border: none;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            margin-bottom: 25px;
+            transition: transform 0.3s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .card-header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border-radius: 12px 12px 0 0 !important;
+            padding: 15px 20px;
+            font-weight: 600;
+        }
+        
+        .nav-tabs .nav-link {
+            color: #64748b;
+            font-weight: 500;
+            border: none;
+            padding: 12px 20px;
+        }
+        
+        .nav-tabs .nav-link.active {
+            color: var(--primary-color);
+            background: transparent;
+            border-bottom: 3px solid var(--primary-color);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: 500;
+        }
+        
+        .btn-success {
+            background: linear-gradient(135deg, var(--success-color), #059669);
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: 500;
+        }
+        
+        .template-download {
+            display: inline-flex;
+            align-items: center;
+            padding: 10px 15px;
+            background-color: var(--success-color);
+            color: white;
+            border-radius: 8px;
+            text-decoration: none;
+            margin-top: 10px;
+            font-weight: 500;
+        }
+        
+        .template-download:hover {
+            background-color: #059669;
+            color: white;
+        }
+        
+        .step-number {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 30px;
+            height: 30px;
+            background-color: var(--primary-color);
+            color: white;
+            text-align: center;
+            border-radius: 50%;
+            margin-right: 10px;
+            font-weight: bold;
+        }
+        
+        .import-section {
+            background-color: #f0f9ff;
+            border-left: 4px solid var(--primary-color);
+            padding: 20px;
+            margin-bottom: 25px;
+            border-radius: 8px;
+        }
+        
+        .preview-table {
+            font-size: 0.9rem;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        
+        .preview-table th {
+            background-color: #e2e8f0;
+            padding: 12px;
+        }
+        
+        .preview-table td {
+            padding: 12px;
+            vertical-align: middle;
+        }
+        
+        .product-image-preview {
+            width: 50px;
+            height: 50px;
+            object-fit: cover;
+            border-radius: 6px;
+        }
+        
+        #csv-preview {
+            max-height: 300px;
+            overflow-y: auto;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 15px;
+            background-color: white;
+        }
+        
+        .template-format {
+            background-color: #f1f5f9;
+            padding: 15px;
+            border-radius: 8px;
+            font-family: monospace;
+            font-size: 0.9rem;
+            margin-top: 15px;
+        }
+        
+        .badge {
+            padding: 6px 10px;
+            border-radius: 20px;
+            font-weight: 500;
+        }
+        
+        .badge-success {
+            background-color: var(--success-color);
+        }
+        
+        .badge-warning {
+            background-color: var(--warning-color);
+        }
+        
+        .settings-group {
+            background-color: #f8fafc;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border: 1px solid var(--border-color);
+        }
+        
+        .preview-container {
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 20px;
+            background-color: white;
+        }
+        
+        .ad-preview {
+            padding: 15px;
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+        
+        .color-picker {
+            height: 40px;
+            width: 100%;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+        }
+        
+        .help-text {
+            font-size: 0.85rem;
+            color: #64748b;
+        }
+        
+        .feature-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+        
+        .feature-card {
+            text-align: center;
+            padding: 25px 15px;
+            border-radius: 12px;
+            background-color: white;
+            height: 100%;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header text-center">
+            <h1><i class="fas fa-ad me-2"></i> Gerador Profissional de Anúncios para Afiliados</h1>
+            <p class="lead">Crie anúncios em grid atraentes e importe produtos via CSV</p>
+        </div>
+
+        <div class="row">
+            <div class="col-lg-8">
+                <ul class="nav nav-tabs mb-4" id="myTab" role="tablist">
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link active" id="manual-tab" data-bs-toggle="tab" data-bs-target="#manual" type="button" role="tab">Criação Manual</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="import-tab" data-bs-toggle="tab" data-bs-target="#import" type="button" role="tab">Importar CSV</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="settings-tab" data-bs-toggle="tab" data-bs-target="#settings" type="button" role="tab">Configurações</button>
+                    </li>
+                </ul>
+
+                <div class="tab-content" id="myTabContent">
+                    <!-- Aba de Criação Manual -->
+                    <div class="tab-pane fade show active" id="manual" role="tabpanel">
+                        <div class="card">
+                            <div class="card-header">
+                                <h5 class="mb-0"><i class="fas fa-edit me-2"></i> Adicionar Produtos Manualmente</h5>
+                            </div>
+                            <div class="card-body">
+                                <form id="form-gerador">
+                                    <div id="produtos-container">
+                                        <div class="produto-card border rounded p-3 mb-3">
+                                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                                <h6 class="text-primary mb-0"><i class="fas fa-cube me-2"></i> Produto 1</h6>
+                                                <button type="button" class="btn btn-sm btn-danger"><i class="fas fa-trash"></i></button>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-md-6">
+                                                    <div class="mb-3">
+                                                        <label class="form-label">Link de Afiliado</label>
+                                                        <input type="url" class="form-control" name="link-afiliado" required>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-6">
+                                                    <div class="mb-3">
+                                                        <label class="form-label">URL da Imagem</label>
+                                                        <input type="url" class="form-control" name="url-imagem" required>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="mb-3">
+                                                <label class="form-label">Título do Produto</label>
+                                                <input type="text" class="form-control" name="titulo-produto" required>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-md-6">
+                                                    <div class="mb-3">
+                                                        <label class="form-label">Preço ou Chamada</label>
+                                                        <input type="text" class="form-control" name="preco-produto" value="Saiba mais">
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-6">
+                                                    <div class="mb-3">
+                                                        <label class="form-label">Texto Patrocinado</label>
+                                                        <input type="text" class="form-control" name="texto-patrocinado" value="Conteúdo Patrocinado">
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <button type="button" class="btn btn-success me-2" id="btn-add-produto">
+                                        <i class="fas fa-plus me-1"></i> Adicionar Outro Produto
+                                    </button>
+                                    <button type="button" class="btn btn-primary" id="btn-gerar-codigo">
+                                        <i class="fas fa-code me-1"></i> Gerar Código Grid
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Aba de Importação CSV -->
+                    <div class="tab-pane fade" id="import" role="tabpanel">
+                        <div class="card">
+                            <div class="card-header">
+                                <h5 class="mb-0"><i class="fas fa-file-csv me-2"></i> Importar Produtos via CSV</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="import-section">
+                                    <h5><span class="step-number">1</span> Faça o download do modelo CSV</h5>
+                                    <p>Use nosso modelo pré-formatado para preencher os dados dos anúncios</p>
+                                    <a href="#" class="template-download" id="download-template">
+                                        <i class="fas fa-download me-2"></i> Download do Template CSV
+                                    </a>
+                                    
+                                    <div class="template-format mt-3">
+                                        título,descrição,url_imagem,url_video,link_afiliado,texto_botão,texto_patrocinado<br>
+                                        Produto Exemplo,Descrição do produto,https://exemplo.com/imagem.jpg,,https://afiliado.com/link,Saiba mais,Conteúdo Patrocinado
+                                    </div>
+                                </div>
+
+                                <div class="import-section">
+                                    <h5><span class="step-number">2</span> Faça upload do arquivo CSV</h5>
+                                    <div class="mb-3">
+                                        <label for="csv-file" class="form-label">Selecione o arquivo CSV</label>
+                                        <input class="form-control" type="file" id="csv-file" accept=".csv">
+                                    </div>
+                                    <button class="btn btn-primary" id="btn-process-csv">
+                                        <i class="fas fa-cog me-1"></i> Processar CSV
+                                    </button>
+                                </div>
+
+                                <div class="import-section" id="preview-section" style="display: none;">
+                                    <h5><span class="step-number">3</span> Visualize e confirme os dados</h5>
+                                    <p>Verifique se os dados foram importados corretamente:</p>
+                                    <div id="csv-preview" class="mb-3"></div>
+                                    <button class="btn btn-success" id="btn-import-csv">
+                                        <i class="fas fa-file-import me-1"></i> Importar Anúncios
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Aba de Configurações -->
+                    <div class="tab-pane fade" id="settings" role="tabpanel">
+                        <div class="card">
+                            <div class="card-header">
+                                <h5 class="mb-0"><i class="fas fa-cog me-2"></i> Configurações de Exibição</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="settings-group">
+                                    <h5><i class="fas fa-palette me-2"></i> Cores e Estilo</h5>
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <div class="mb-3">
+                                                <label class="form-label">Cor de Fundo</label>
+                                                <input type="color" class="form-control color-picker" value="#ffffff">
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="mb-3">
+                                                <label class="form-label">Cor do Botão</label>
+                                                <input type="color" class="form-control color-picker" value="#3b82f6">
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <div class="mb-3">
+                                                <label class="form-label">Cor do Texto</label>
+                                                <input type="color" class="form-control color-picker" value="#334155">
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="mb-3">
+                                                <label class="form-label">Cor da Borda</label>
+                                                <input type="color" class="form-control color-picker" value="#e2e8f0">
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="settings-group">
+                                    <h5><i class="fas fa-columns me-2"></i> Layout</h5>
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <div class="mb-3">
+                                                <label class="form-label">Número de Colunas</label>
+                                                <select class="form-select">
+                                                    <option value="2">2 Colunas</option>
+                                                    <option value="3" selected>3 Colunas</option>
+                                                    <option value="4">4 Colunas</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="mb-3">
+                                                <label class="form-label">Espaçamento</label>
+                                                <select class="form-select">
+                                                    <option value="compacto">Compacto</option>
+                                                    <option value="normal" selected>Normal</option>
+                                                    <option value="amplo">Amplo</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="settings-group">
+                                    <h5><i class="fas fa-code me-2"></i> Opções de Código</h5>
+                                    <div class="form-check form-switch mb-3">
+                                        <input class="form-check-input" type="checkbox" id="incluir-css" checked>
+                                        <label class="form-check-label" for="incluir-css">Incluir CSS no código gerado</label>
+                                    </div>
+                                    <div class="form-check form-switch mb-3">
+                                        <input class="form-check-input" type="checkbox" id="minificar-codigo">
+                                        <label class="form-check-label" for="minificar-codigo">Minificar código HTML</label>
+                                    </div>
+                                    <div class="form-check form-switch">
+                                        <input class="form-check-input" type="checkbox" id="adicionar-comentarios" checked>
+                                        <label class="form-check-label" for="adicionar-comentarios">Adicionar comentários no código</label>
+                                    </div>
+                                </div>
+                                
+                                <button class="btn btn-primary">
+                                    <i class="fas fa-save me-1"></i> Salvar Configurações
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Visualização e código gerado -->
+                <div class="card mb-4" id="card-preview" style="display: none;">
+                    <div class="card-header">
+                        <h5 class="mb-0"><i class="fas fa-eye me-2"></i> Pré-visualização do Anúncio</h5>
+                    </div>
+                    <div class="card-body">
+                        <div id="anuncio-preview-content"></div>
+                    </div>
+                </div>
+
+                <div class="card" id="card-codigo" style="display: none;">
+                    <div class="card-header">
+                        <h5 class="mb-0"><i class="fas fa-code me-2"></i> Código Gerado</h5>
+                    </div>
+                    <div class="card-body">
+                        <p class="help-text">Copie e cole este código no seu site WordPress ou no Ad Inserter</p>
+                        <div class="codigo-gerado" id="codigo-gerado-textarea"></div>
+                        <button class="btn btn-success mt-3 w-100" id="btn-copiar-codigo">
+                            <i class="fas fa-copy me-1"></i> Copiar Código
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="mb-0"><i class="fas fa-info-circle me-2"></i> Informações do Plugin</h5>
+                    </div>
+                    <div class="card-body">
+                        <p>Este plugin permite criar anúncios em grid para afiliados de forma profissional e fácil.</p>
+                        
+                        <div class="mb-4">
+                            <h6>Recursos:</h6>
+                            <ul class="list-group">
+                                <li class="list-group-item"><i class="fas fa-check-circle text-success me-2"></i> Criação manual de anúncios</li>
+                                <li class="list-group-item"><i class="fas fa-check-circle text-success me-2"></i> Importação em massa por CSV</li>
+                                <li class="list-group-item"><i class="fas fa-check-circle text-success me-2"></i> Personalização de cores e layout</li>
+                                <li class="list-group-item"><i class="fas fa-check-circle text-success me-2"></i> Visualização em tempo real</li>
+                                <li class="list-group-item"><i class="fas fa-check-circle text-success me-2"></i> Código pronto para WordPress</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="d-grid gap-2">
+                            <button class="btn btn-primary">
+                                <i class="fas fa-save me-1"></i> Salvar Configurações
+                            </button>
+                            <button class="btn btn-outline-primary">
+                                <i class="fas fa-download me-1"></i> Exportar Configurações
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="mb-0"><i class="fas fa-star me-2"></i> Recursos Premium</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-sm-6 mb-3">
+                                <div class="feature-card">
+                                    <div class="feature-icon">
+                                        <i class="fas fa-chart-line"></i>
+                                    </div>
+                                    <h6>Análises de Cliques</h6>
+                                </div>
+                            </div>
+                            <div class="col-sm-6 mb-3">
+                                <div class="feature-card">
+                                    <div class="feature-icon">
+                                        <i class="fas fa-sync"></i>
+                                    </div>
+                                    <h6>Atualizações Automáticas</h6>
+                                </div>
+                            </div>
+                            <div class="col-sm-6 mb-3">
+                                <div class="feature-card">
+                                    <div class="feature-icon">
+                                        <i class="fas fa-paint-brush"></i>
+                                    </div>
+                                    <h6>Mais Templates</h6>
+                                </div>
+                            </div>
+                            <div class="col-sm-6 mb-3">
+                                <div class="feature-card">
+                                    <div class="feature-icon">
+                                        <i class="fas fa-shield-alt"></i>
+                                    </div>
+                                    <h6>Suporte Prioritário</h6>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="btn btn-warning w-100">
+                            <i class="fas fa-crown me-1"></i> Ativar Recursos Premium
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Função para criar e fazer download do template CSV
+        document.getElementById('download-template').addEventListener('click', function(e) {
+            e.preventDefault();
+            
+            const csvContent = "título,descrição,url_imagem,url_video,link_afiliado,texto_botão,texto_patrocinado\n" +
+                               "Produto Exemplo,Descrição do produto,https://exemplo.com/imagem.jpg,,https://afiliado.com/link,Saiba mais,Conteúdo Patrocinado\n" +
+                               "Outro Produto,Outra descrição,https://exemplo.com/outra.jpg,https://exemplo.com/video.mp4,https://afiliado.com/outrolink,Comprar agora,Patrocinado";
+            
+            const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement("a");
+            link.setAttribute("href", url);
+            link.setAttribute("download", "template-anuncios.csv");
+            link.style.visibility = 'hidden';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        });
+
+        // Processar CSV
+        document.getElementById('btn-process-csv').addEventListener('click', function() {
+            const fileInput = document.getElementById('csv-file');
+            const file = fileInput.files[0];
+            
+            if (!file) {
+                alert('Por favor, selecione um arquivo CSV primeiro.');
+                return;
+            }
+            
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const csvData = e.target.result;
+                processCSVData(csvData);
+            };
+            reader.readAsText(file);
+        });
+
+        function processCSVData(csvData) {
+            const lines = csvData.split('\n');
+            const headers = lines[0].split(',').map(header => header.trim());
+            
+            // Verificar se o CSV tem o formato esperado
+            const expectedHeaders = ['título', 'url_imagem', 'link_afiliado'];
+            const hasRequiredHeaders = expectedHeaders.every(header => headers.includes(header));
+            
+            if (!hasRequiredHeaders) {
+                alert('O arquivo CSV não possui o formato esperado. Faça o download do template para ver o formato correto.');
+                return;
+            }
+            
+            // Processar linhas
+            const products = [];
+            for (let i = 1; i < lines.length; i++) {
+                if (lines[i].trim() === '') continue;
+                
+                const values = lines[i].split(',').map(value => value.trim());
+                const product = {};
+                
+                headers.forEach((header, index) => {
+                    product[header] = values[index] || '';
+                });
+                
+                products.push(product);
+            }
+            
+            // Exibir preview
+            showCSVPreview(products);
+        }
+
+        function showCSVPreview(products) {
+            const previewDiv = document.getElementById('csv-preview');
+            let previewHTML = `
+                <p>Encontrados <span class="badge bg-primary">${products.length}</span> anúncios no arquivo:</p>
+                <table class="table table-sm preview-table">
+                    <thead>
+                        <tr>
+                            <th>Imagem</th>
+                            <th>Título</th>
+                            <th>Link</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+            `;
+            
+            products.forEach(product => {
+                const hasImage = product.url_imagem && product.url_imagem.startsWith('http');
+                const hasLink = product.link_afiliado && product.link_afiliado.startsWith('http');
+                
+                previewHTML += `
+                    <tr>
+                        <td>${hasImage ? `<img src="${product.url_imagem}" class="product-image-preview">` : '✗'}</td>
+                        <td>${product.título || 'Sem título'}</td>
+                        <td>${hasLink ? '✓' : '✗'}</td>
+                        <td>
+                            ${hasImage && hasLink ? 
+                                '<span class="badge bg-success">Válido</span>' : 
+                                '<span class="badge bg-warning">Incompleto</span>'}
+                        </td>
+                    </tr>
+                `;
+            });
+            
+            previewHTML += `</tbody></table>`;
+            previewDiv.innerHTML = previewHTML;
+            
+            // Mostrar seção de preview
+            document.getElementById('preview-section').style.display = 'block';
+            
+            // Configurar botão de importação
+            document.getElementById('btn-import-csv').onclick = function() {
+                importProducts(products);
+            };
+        }
+
+        function importProducts(products) {
+            // Limpar produtos existentes
+            const container = document.getElementById('produtos-container');
+            container.innerHTML = '';
+            
+            // Adicionar cada produto do CSV
+            products.forEach((product, index) => {
+                const productHTML = `
+                    <div class="produto-card border rounded p-3 mb-3">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <h6 class="text-primary mb-0"><i class="fas fa-cube me-2"></i> Produto ${index + 1} (Importado)</h6>
+                            <button type="button" class="btn btn-sm btn-danger"><i class="fas fa-trash"></i></button>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label class="form-label">Link de Afiliado</label>
+                                    <input type="url" class="form-control" name="link-afiliado" value="${product.link_afiliado || ''}" required>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label class="form-label">URL da Imagem</label>
+                                    <input type="url" class="form-control" name="url-imagem" value="${product.url_imagem || ''}" required>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Título do Produto</label>
+                            <input type="text" class="form-control" name="titulo-produto" value="${product.título || ''}" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Descrição</label>
+                            <textarea class="form-control" name="descricao-produto">${product.descrição || ''}</textarea>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label class="form-label">URL Vídeo/GIF (opcional)</label>
+                                    <input type="url" class="form-control" name="url-video" value="${product.url_video || ''}">
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label class="form-label">Texto do Botão</label>
+                                    <input type="text" class="form-control" name="preco-produto" value="${product.texto_botão || 'Saiba mais'}">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Texto Patrocinado</label>
+                            <input type="text" class="form-control" name="texto-patrocinado" value="${product.texto_patrocinado || 'Conteúdo Patrocinado'}">
+                        </div>
+                    </div>
+                `;
+                
+                container.innerHTML += productHTML;
+            });
+            
+            alert(`${products.length} anúncios importados com sucesso!`);
+            document.getElementById('preview-section').style.display = 'none';
+            
+            // Mudar para a aba manual para ver os produtos importados
+            document.getElementById('manual-tab').click();
+        }
+
+        // Adicionar novo produto
+        document.getElementById('btn-add-produto').addEventListener('click', function() {
+            const produtosContainer = document.getElementById('produtos-container');
+            const produtoIndex = produtosContainer.children.length + 1;
+            const newProductHtml = `
+                <div class="produto-card border rounded p-3 mb-3">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h6 class="text-primary mb-0"><i class="fas fa-cube me-2"></i> Produto ${produtoIndex}</h6>
+                        <button type="button" class="btn btn-sm btn-danger"><i class="fas fa-trash"></i></button>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label class="form-label">Link de Afiliado</label>
+                                <input type="url" class="form-control" name="link-afiliado" required>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label class="form-label">URL da Imagem</label>
+                                <input type="url" class="form-control" name="url-imagem" required>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Título do Produto</label>
+                        <input type="text" class="form-control" name="titulo-produto" required>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label class="form-label">Preço ou Chamada</label>
+                                <input type="text" class="form-control" name="preco-produto" value="Saiba mais">
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label class="form-label">Texto Patrocinado</label>
+                                <input type="text" class="form-control" name="texto-patrocinado" value="Conteúdo Patrocinado">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            produtosContainer.insertAdjacentHTML('beforeend', newProductHtml);
+            
+            // Adicionar evento de clique para o botão de remover
+            const removeButtons = produtosContainer.querySelectorAll('.btn-danger');
+            removeButtons[removeButtons.length - 1].addEventListener('click', function() {
+                this.closest('.produto-card').remove();
+            });
+        });
+
+        // Gerar código de preview
+        document.getElementById('btn-gerar-codigo').addEventListener('click', function() {
+            // Simulação da geração de código
+            document.getElementById('card-preview').style.display = 'block';
+            document.getElementById('card-codigo').style.display = 'block';
+            
+            // Simulação do código gerado
+            document.getElementById('codigo-gerado-textarea').innerText = `<!-- Gerado pelo Plugin Anúncios para Afiliados -->
+<div class="row">
+    <div class="col-sm-4 mb-3">
+        <div class="card-produto">
+            <a href="https://afiliado.com/link" target="_blank">
+                <img src="https://exemplo.com/imagem.jpg" alt="Produto Exemplo">
+            </a>
+            <div class="card-body-produto">
+                <p class="anuncio-afiliado-patrocinado">Conteúdo Patrocinado</p>
+                <h5><a href="https://afiliado.com/link" target="_blank">Produto Exemplo</a></h5>
+                <a href="https://afiliado.com/link" target="_blank" class="btn btn-primary btn-sm mt-2">Saiba mais</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.card-produto {
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    overflow: hidden;
+    text-align: center;
+    background-color: #fff;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    margin-bottom: 15px;
+}
+.card-produto img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    border-bottom: 1px solid #eee;
+}
+.card-body-produto {
+    padding: 10px;
+}
+.anuncio-afiliado-patrocinado {
+    font-size: 10px;
+    color: #888;
+    text-transform: uppercase;
+    margin: 0 0 5px 0;
+}
+</style>`;
+        });
+
+        // Copiar código para a área de transferência
+        document.getElementById('btn-copiar-codigo').addEventListener('click', function() {
+            const codigoParaCopiar = document.getElementById('codigo-gerado-textarea').innerText;
+            navigator.clipboard.writeText(codigoParaCopiar).then(() => {
+                const btn = document.getElementById('btn-copiar-codigo');
+                btn.innerHTML = '<i class="fas fa-check me-1"></i> Copiado!';
+                btn.classList.remove('btn-success');
+                btn.classList.add('btn-secondary');
+                setTimeout(() => {
+                    btn.innerHTML = '<i class="fas fa-copy me-1"></i> Copiar Código';
+                    btn.classList.remove('btn-secondary');
+                    btn.classList.add('btn-success');
+                }, 2000);
+            }).catch(err => {
+                console.error('Falha ao copiar: ', err);
+                alert('Falha ao copiar o código. Tente selecionar e copiar manualmente.');
+            });
+        });
+
+        // Adicionar eventos de remoção para os produtos iniciais
+        document.querySelectorAll('.produto-card .btn-danger').forEach(button => {
+            button.addEventListener('click', function() {
+                this.closest('.produto-card').remove();
+            });
+        });
+    </script>
+</body>
+</html>

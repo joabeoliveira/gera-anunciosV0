@@ -1,0 +1,436 @@
+<!-- Estilos principais da administração -->
+<style>
+.wrap.affiliate-ads-admin {
+    max-width: 100% !important;
+    width: 100% !important;
+    margin: 0 auto;
+    padding: 0 20px;
+    box-sizing: border-box;
+}
+
+/* Cards */
+.affiliate-ads-admin .card {
+    background: #fff;
+    border: 1px solid #ccd0d4;
+    border-radius: 4px;
+    width: 100%;
+    max-width: 100%;
+    margin-bottom: 20px;
+    box-sizing: border-box;
+    display: block;
+}
+
+.affiliate-ads-admin .card-header {
+    padding: 15px 20px;
+    border-bottom: 1px solid #ccd0d4;
+    background: #f8f9fa;
+    display: flex;
+    justify-content: between;
+    align-items: center;
+}
+
+.affiliate-ads-admin .card-header h2 {
+    margin: 0;
+    font-size: 18px;
+    color: #1d2327;
+}
+
+.affiliate-ads-admin .card-body {
+    padding: 20px;
+}
+
+/* Tabs */
+.nav-tab-wrapper {
+    margin-bottom: 20px;
+    border-bottom: 1px solid #ccd0d4;
+}
+
+.nav-tab {
+    padding: 10px 20px;
+    border: 1px solid #ccd0d4;
+    border-bottom: none;
+    background: #f8f9fa;
+    margin-right: 5px;
+    border-radius: 4px 4px 0 0;
+    text-decoration: none;
+    color: #50575e;
+}
+
+.nav-tab-active {
+    background: #fff;
+    border-bottom: 1px solid #fff;
+    margin-bottom: -1px;
+    color: #2271b1;
+}
+
+/* Tabelas */
+.affiliate-ads-admin table.wp-list-table {
+    border-spacing: 0;
+    width: 100%;
+}
+
+.affiliate-ads-admin table.wp-list-table th {
+    background: #f6f7f7;
+    border-bottom: 1px solid #ccd0d4;
+    padding: 12px;
+    text-align: left;
+    font-weight: 600;
+}
+
+.affiliate-ads-admin table.wp-list-table td {
+    padding: 12px;
+    border-bottom: 1px solid #ccd0d4;
+    vertical-align: middle;
+}
+
+.affiliate-ads-admin table.wp-list-table img {
+    border-radius: 3px;
+    border: 1px solid #dcdcde;
+}
+
+/* Badges de status */
+.status-badge {
+    padding: 4px 8px;
+    border-radius: 12px;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.status-active {
+    background: #d4edda;
+    color: #155724;
+}
+
+.status-inactive {
+    background: #f8d7da;
+    color: #721c24;
+}
+
+/* Grid de estatísticas */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+.stat-card {
+    background: #fff;
+    border: 1px solid #ccd0d4;
+    border-radius: 4px;
+    padding: 20px;
+    text-align: center;
+    box-shadow: 0 1px 1px rgba(0, 0, 0, 0.04);
+}
+
+.stat-icon {
+    font-size: 32px;
+    color: #2271b1;
+    margin-bottom: 10px;
+}
+
+.stat-content h3 {
+    margin: 0;
+    font-size: 28px;
+    color: #1d2327;
+    font-weight: 700;
+}
+
+.stat-content p {
+    margin: 5px 0 0 0;
+    color: #646970;
+    font-size: 14px;
+}
+
+/* Formulários */
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 600;
+    color: #1d2327;
+}
+
+.form-group input[type="text"],
+.form-group input[type="url"],
+.form-group input[type="number"],
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #8c8f94;
+    border-radius: 4px;
+    font-size: 14px;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: #2271b1;
+    box-shadow: 0 0 0 1px #2271b1;
+    outline: none;
+}
+
+.form-actions {
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px solid #dcdcde;
+    text-align: right;
+}
+
+/* Botões */
+.button-large {
+    padding: 10px 20px;
+    font-size: 14px;
+}
+
+.button-danger {
+    background: #dc3232;
+    border-color: #dc3232;
+    color: #fff;
+}
+
+.button-danger:hover {
+    background: #aa0000;
+    border-color: #aa0000;
+    color: #fff;
+}
+
+.media-library-btn {
+    margin-top: 5px;
+}
+
+/* Importação CSV */
+.csv-format-example {
+    background: #f6f7f7;
+    border: 1px solid #dcdcde;
+    border-radius: 4px;
+    padding: 15px;
+    font-family: 'Courier New', monospace;
+    font-size: 12px;
+    line-height: 1.4;
+    overflow-x: auto;
+    margin: 10px 0;
+}
+
+#import-results {
+    border: 1px solid #dcdcde;
+    background: #f6f7f7;
+}
+
+#import-results.success {
+    border-color: #00a32a;
+    background: #edfaef;
+    color: #00a32a;
+}
+
+#import-results.error {
+    border-color: #d63638;
+    background: #fcf0f1;
+    color: #d63638;
+}
+
+/* Templates */
+.templates-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+}
+
+.template-card {
+    border: 2px solid #dcdcde;
+    border-radius: 8px;
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.template-card.active {
+    border-color: #2271b1;
+    box-shadow: 0 0 0 2px #2271b1;
+}
+
+.template-preview {
+    padding: 15px;
+    background: #f6f7f7;
+    border-bottom: 1px solid #dcdcde;
+}
+
+.template-info {
+    padding: 15px;
+}
+
+.template-info h3 {
+    margin: 0 0 10px 0;
+    color: #1d2327;
+}
+
+.template-info p {
+    margin: 0 0 15px 0;
+    color: #646970;
+    font-size: 14px;
+}
+
+.template-features {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-bottom: 15px;
+}
+
+.feature-badge {
+    padding: 3px 8px;
+    background: #f0f6fc;
+    border: 1px solid #2271b1;
+    border-radius: 12px;
+    font-size: 11px;
+    color: #2271b1;
+}
+
+.template-actions {
+    display: flex;
+    gap: 10px;
+}
+
+/* Color Picker */
+.color-picker {
+    width: 100px !important;
+    height: 35px;
+    padding: 3px;
+}
+
+/* Preview */
+.ad-preview {
+    background: #f6f7f7;
+    padding: 20px;
+    border-radius: 4px;
+    border: 1px solid #dcdcde;
+}
+
+/* Modal */
+.affiliate-ads-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+}
+
+.modal-content {
+    background: #fff;
+    border-radius: 8px;
+    width: 90%;
+    max-width: 800px;
+    max-height: 80vh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.modal-header {
+    padding: 20px;
+    border-bottom: 1px solid #dcdcde;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #f6f7f7;
+}
+
+.modal-header h3 {
+    margin: 0;
+    color: #1d2327;
+}
+
+.modal-close {
+    background: none;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+    color: #646970;
+}
+
+.modal-body {
+    padding: 20px;
+    overflow-y: auto;
+    flex: 1;
+}
+
+.modal-footer {
+    padding: 15px 20px;
+    border-top: 1px solid #dcdcde;
+    text-align: right;
+    background: #f6f7f7;
+}
+
+/* Novos estilos para abas */
+.affiliate-ads-admin .tab-content {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    padding: 0;
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+    
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .templates-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .template-actions {
+        flex-direction: column;
+    }
+}
+
+/* Animações */
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.loading {
+    animation: spin 1s linear infinite;
+}
+
+.affiliate-ads-admin .cards-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    width: 100%;
+}
+
+.affiliate-ads-admin .card {
+    flex: 1 1 100%;
+}
+</style>
+
+<form method="post" class="affiliate-ad-form">
+    <?php wp_nonce_field('affiliate_ads_new_ad'); ?>
+    <input type="hidden" name="ad_id" value="<?php echo esc_attr($ad ? $ad->id : ''); ?>">
+    <input type="text" name="title" value="<?php echo esc_attr($ad ? $ad->title : ''); ?>" required>
+    <!-- Repita para os outros campos -->
+    <button type="submit" class="button button-primary">
+        <?php echo $ad ? 'Salvar alterações' : 'Criar anúncio'; ?>
+    </button>
+</form>
